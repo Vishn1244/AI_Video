@@ -1,0 +1,198 @@
+/* Base & Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #0f0a06; /* Warm, deep dark background */
+    color: #f8fafc;
+    overflow-x: hidden;
+}
+
+/* Glassmorphism Utilities with warm tint */
+.glass-nav, .glass-panel, .glass-card, .glass-btn {
+    background: rgba(30, 20, 10, 0.45); 
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(249, 115, 22, 0.15);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Navigation */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 6%;
+    z-index: 1000;
+}
+
+.logo { font-weight: 800; font-size: 1.6rem; letter-spacing: 2px; color: #f97316; }
+
+.nav-links { list-style: none; display: flex; gap: 2.5rem; }
+.nav-links a { color: #f8fafc; text-decoration: none; font-weight: 500; transition: 0.3s; }
+.nav-links a:hover { color: #f97316; }
+
+/* Hero Section */
+#hero {
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -2;
+}
+
+#bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+/* Adjusted Overlay: Dark on the left, completely clear in the center over your face */
+.video-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, rgba(15, 10, 6, 0.95) 0%, rgba(15, 10, 6, 0.6) 25%, transparent 50%);
+    z-index: -1;
+}
+
+.hero-layout {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100%;
+    padding: 0 5%; /* Kept tight to the left edge */
+}
+
+.hero-content {
+    text-align: left;
+    padding: 2.5rem;
+    border-radius: 20px;
+    max-width: 440px; /* Made narrower to completely clear your face */
+    margin-top: -60px; /* Lifted up to avoid the video captions at the bottom */
+    animation: fadeInLeft 1s ease-out;
+}
+
+.hero-content h1 { font-size: 3.2rem; margin-bottom: 0.5rem; font-weight: 800; }
+.hero-content h2 { color: #f97316; margin-bottom: 1.5rem; font-weight: 500; font-size: 1.4rem; }
+.hero-content p { font-size: 1.05rem; line-height: 1.6; color: #e2e8f0; margin-bottom: 2rem; }
+
+.btn {
+    display: inline-block; padding: 0.9rem 2.2rem;
+    background: #f97316; color: #0f0a06; text-decoration: none;
+    border-radius: 30px; font-weight: 700; transition: 0.3s;
+}
+.btn:hover { background: #fff; box-shadow: 0 0 20px rgba(249, 115, 22, 0.5); }
+
+/* Mute Toggle Button */
+#mute-btn {
+    position: absolute;
+    bottom: 90px; /* Raised to avoid overlapping the video's bottom text */
+    right: 5%;
+    padding: 10px 20px;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+}
+#mute-btn:hover { background: rgba(249, 115, 22, 0.2); border-color: #f97316; }
+
+/* Sections */
+.section-padding { padding: 6rem 8%; }
+.section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3.5rem; font-weight: 700; }
+
+/* Grids */
+.skills-grid, .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.glass-card, .project-card {
+    padding: 2.5rem; border-radius: 16px;
+    transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.glass-card { text-align: center; }
+.project-card { text-align: left; display: flex; flex-direction: column; justify-content: space-between; }
+
+.glass-card:hover, .project-card:hover { 
+    transform: translateY(-8px); 
+    border-color: #f97316; 
+    box-shadow: 0 10px 40px rgba(249, 115, 22, 0.15); 
+}
+.glass-card h3 { margin-bottom: 1rem; color: #f97316; }
+
+.project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+.project-header h3 { font-size: 1.4rem; color: #f8fafc; font-weight: 600; }
+.domain-tag {
+    background: rgba(249, 115, 22, 0.15); color: #f97316;
+    padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700;
+}
+
+.role { color: #cbd5e1; font-weight: 600; margin-bottom: 1rem; font-size: 1rem; }
+.description { color: #94a3b8; line-height: 1.6; margin-bottom: 1.5rem; font-size: 0.95rem; }
+
+.tech-stack { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+.tech-stack span {
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; color: #e2e8f0;
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive Mobile View */
+@media (max-width: 900px) {
+    .video-overlay {
+        /* On mobile, darken the whole background so text is readable if it has to overlap */
+        background: rgba(15, 10, 6, 0.75); 
+    }
+    
+    .hero-layout { justify-content: center; padding: 0 5%; }
+    .hero-content { 
+        text-align: center; 
+        padding: 2.5rem 1.5rem; 
+        margin-top: 0; /* Reset margin on mobile */
+    }
+    
+    .hero-content h1 { font-size: 3rem; }
+    .hero-content h2 { font-size: 1.3rem; }
+    
+    .nav-links { display: none; }
+    
+    #mute-btn {
+        bottom: 80px; /* Keep it raised on mobile to avoid video text */
+        right: 50%;
+        transform: translateX(50%);
+        width: max-content;
+    }
+
+    .project-header { flex-direction: column; gap: 0.8rem; }
+}
